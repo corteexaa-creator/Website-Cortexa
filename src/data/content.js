@@ -76,6 +76,20 @@ export const services = {
       outcome: "Test your idea with real customers before spending big.",
     },
     {
+      icon: "web",
+      title: "Web Development",
+      description:
+        "Fast, good-looking websites and web apps built around your business: company sites, booking and ordering pages, dashboards and customer portals.",
+      outcome: "A site that looks professional and turns visitors into enquiries.",
+    },
+    {
+      icon: "mobile",
+      title: "Mobile App Development",
+      description:
+        "Android and iOS apps for your customers or your team, built once and working smoothly on every phone.",
+      outcome: "Your business in your customers’ pockets, not just on a website.",
+    },
+    {
       icon: "flow",
       title: "Business Process Automation",
       description:
@@ -309,19 +323,31 @@ export const process = {
 
 export const about = {
   eyebrow: "About",
-  title: "The people building your system",
-  subtitle: "You work directly with the founders, not a layer of account managers.",
+  title: "The brains behind our venture",
+  subtitle: "Two founders, one promise: you talk to the people who actually build your system.",
   cta: "Want to meet us? Book a quick intro call",
-  // REPLACE: names, roles, bios, skills, links, and photos (put images in /public and set `photo`)
+  // REPLACE: edit the text below, add real links, and put photos in /public (set `photo`).
+  // Each founder is shown as a resume with three tabs: summary, expertise, approach.
   founders: [
     {
       name: "Priyanshu Pandey",
       role: "Co-founder & AI Engineer",
       photo: "", // e.g. "/founder1.jpg"
-      bio: [
+      summary: [
         "Hey, I am Priyanshu Pandey.",
         "I build AI that listens, so your customers feel heard at 2 a.m. just like at 2 p.m.",
         "I care about AI that is honest and useful, never flashy. If it saves you one stressful evening, it was worth building.",
+      ],
+      expertise: [
+        { title: "RAG chatbots", text: "Assistants grounded in your own documents, so answers stay accurate and sound like you." },
+        { title: "AI agents & workflows", text: "Systems that take action: qualify leads, send follow-ups, update records." },
+        { title: "AI you can trust", text: "Testing, guardrails and a graceful hand-off to a human when the AI is unsure." },
+      ],
+      tools: ["LangChain", "LangGraph", "FastAPI", "Vector DB"],
+      approach: [
+        "Start with your problem, not the technology.",
+        "Explain every step in plain language.",
+        "Ship small, measure, then improve.",
       ],
       linkedin: "https://linkedin.com/in/REPLACE",
       github: "https://github.com/REPLACE",
@@ -330,10 +356,21 @@ export const about = {
       name: "Sanyam Goel",
       role: "Co-founder & Full-Stack Developer",
       photo: "",
-      bio: [
+      summary: [
         "Hey, I am Sanyam Goel.",
         "I build the apps and systems behind the scenes, and I treat your product like it is my own, down to the last small detail.",
         "I love turning a messy idea into something that works, and I will stay with you until it does.",
+      ],
+      expertise: [
+        { title: "Web & mobile apps", text: "Fast, clean products your customers enjoy using, on any screen." },
+        { title: "Backends & integrations", text: "APIs, databases, WhatsApp, Gmail and Sheets, all talking to each other." },
+        { title: "Launch & reliability", text: "Deployment, monitoring and support so it keeps working after day one." },
+      ],
+      tools: ["React", "FastAPI", "PostgreSQL", "Docker"],
+      approach: [
+        "Build it properly, once.",
+        "Keep you in the loop with working demos.",
+        "Stay available after launch.",
       ],
       linkedin: "https://linkedin.com/in/REPLACE",
       github: "https://github.com/REPLACE",
@@ -379,7 +416,7 @@ export const contact = {
   eyebrow: "Contact",
   headline: "Want to build and connect",
   title: "Want to build and connect?",
-  reply: "We usually reply within one business day. [Edit to match your real response time.]",
+  reply: "We usually reply within one business day.",
   formTitle: "Tell us what you'd like to fix",
   formSubtitle: "Share a few details and we'll reply with honest next steps. No pressure, no sales scripts.",
   subtitle: "Pick whichever way suits you. A real person from our team will get back to you.",
@@ -387,6 +424,8 @@ export const contact = {
   needs: [
     "Chatbot for my business",
     "AI agent / workflow automation",
+    "Website / web development",
+    "Mobile app development",
     "Web app or MVP",
     "WhatsApp / Gmail / Sheets / CRM automation",
     "Consulting / not sure yet",

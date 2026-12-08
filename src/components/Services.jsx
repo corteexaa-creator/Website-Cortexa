@@ -9,7 +9,11 @@ export default function Services() {
     <Section id="services" data={services} ctaHref="#contact">
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {services.items.map((s, i) => (
-          <Reveal key={s.title} delay={i * 70} className="h-full">
+          <Reveal
+            key={s.title}
+            delay={i * 70}
+            className={`h-full ${i === services.items.length - 1 && services.items.length % 3 === 1 ? "lg:col-start-2" : ""}`}
+          >
             <SpotlightCard className="flex h-full flex-col p-6">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/15 text-accent-soft">
                 <Icon name={s.icon} />
