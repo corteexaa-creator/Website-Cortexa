@@ -40,7 +40,7 @@ export default function Hero({ canvas = null }) {
 
       <motion.div style={{ opacity: fade, y: lift }} className="container-x text-center">
         <Reveal>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-zinc-300">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-medium text-white">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-soft" />
             {hero.badge}
           </span>
@@ -53,7 +53,7 @@ export default function Hero({ canvas = null }) {
         </Reveal>
 
         <Reveal delay={160}>
-          <p className="mx-auto mt-6 max-w-xl text-base text-zinc-400 sm:text-lg">{hero.subtitle}</p>
+          <p className="mx-auto mt-6 max-w-xl text-base font-medium text-zinc-100 sm:text-lg">{hero.subtitle}</p>
         </Reveal>
 
         <Reveal delay={240} className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">

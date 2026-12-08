@@ -11,8 +11,9 @@ const configured = Boolean(site.supabaseUrl && site.supabaseKey);
 const endpoint = `${site.supabaseUrl}/rest/v1/reviews`;
 const headers = {
   apikey: site.supabaseKey,
-  Authorization: `Bearer ${site.supabaseKey}`,
   "Content-Type": "application/json",
+  // Legacy anon keys are JWTs and go in Authorization too; new sb_publishable_ keys must not.
+  ...(site.supabaseKey.startsWith("eyJ") ? { Authorization: `Bearer ${site.supabaseKey}` } : {}),
 };
 
 function Stars({ value, size = 18 }) {

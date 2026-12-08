@@ -5,7 +5,7 @@
 
 export const site = {
   // REPLACE: company details
-  name: "Cortexa",
+  name: "Cortivo",
   tagline: "AI chatbots and automation that run your business 24/7",
   email: "corteexaa@gmail.com", // REPLACE
   whatsapp: "+91XXXXXXXXXX", // REPLACE (digits only after +, used in wa.me link)
@@ -42,7 +42,7 @@ export const hero = {
   // REPLACE: tune the headline to your niche
   title: "Your business, running smarter with AI built around you.",
   subtitle:
-    "Cortexa is a service team that designs, builds and looks after AI chatbots, automations and custom apps, so you get working results without hiring a tech team.",
+    "Cortivo is a service team that designs, builds and looks after AI chatbots, automations and custom apps, so you get working results without hiring a tech team.",
   primaryCta: "Book a Free Call",
   secondaryCta: "See Our Services",
   trustLine: "Chatbots · Automation · Custom Apps · Consulting",

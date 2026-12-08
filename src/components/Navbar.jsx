@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { site, nav } from "../data/content.js";
 import Button from "./Button.jsx";
+import ContactPopover from "./ContactPopover.jsx";
 import Icon from "./Icons.jsx";
 
 export default function Navbar({ tour = false }) {
@@ -45,20 +46,17 @@ export default function Navbar({ tour = false }) {
           ))}
         </nav>
 
-        <div className="hidden md:block">
-          <Button href={site.bookingUrl} size="sm">
-            Book a Free Call
-          </Button>
+        <div className="flex items-center gap-2">
+          <ContactPopover />
+          <button
+            className="rounded-md p-2 text-zinc-300 md:hidden"
+            onClick={() => setOpen((o) => !o)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            <Icon name={open ? "close" : "menu"} />
+          </button>
         </div>
-
-        <button
-          className="rounded-md p-2 text-zinc-300 md:hidden"
-          onClick={() => setOpen((o) => !o)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-        >
-          <Icon name={open ? "close" : "menu"} />
-        </button>
       </div>
 
       {open && (

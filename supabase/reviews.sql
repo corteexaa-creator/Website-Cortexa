@@ -10,6 +10,9 @@ create table if not exists public.reviews (
 
 alter table public.reviews enable row level security;
 
+-- Table privileges (newer Supabase projects don't grant these automatically)
+grant select, insert on public.reviews to anon, authenticated;
+
 -- Anyone can read reviews
 create policy "Public can read reviews"
   on public.reviews for select
