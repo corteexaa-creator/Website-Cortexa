@@ -8,7 +8,7 @@ export default function Hero({ canvas = null }) {
   const fade = useTransform(scrollY, [0, 500], [1, 0]);
   const lift = useTransform(scrollY, [0, 500], [0, -60]);
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-44 sm:pb-32">
+    <section id="top" className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
       {/* soft glow + grid backdrop */}
       <div
         aria-hidden="true"
@@ -62,11 +62,22 @@ export default function Hero({ canvas = null }) {
             {hero.secondaryCta}
           </Button>
         </Reveal>
-
-        <Reveal delay={320}>
-          <p className="mt-10 text-xs uppercase tracking-widest text-zinc-500">{hero.trustLine}</p>
-        </Reveal>
       </motion.div>
+
+      {/* services strip: lives outside the fading hero block so scroll effects never hide it */}
+      <Reveal delay={320} className="container-x relative z-10 mt-10 sm:mt-12">
+        <ul
+          className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-full border border-white/10 bg-ink-950/85 px-6 py-3 backdrop-blur-md"
+          aria-label="What we do"
+        >
+          {hero.trustLine.split("·").map((t) => t.trim()).filter(Boolean).map((t, i) => (
+            <li key={t} className="flex items-center gap-3 text-sm font-medium text-white">
+              {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent-soft" />}
+              {t}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }
