@@ -1,132 +1,63 @@
-import { useState } from "react";
 import { site, contact } from "../data/content.js";
-import Section from "./Section.jsx";
 import Reveal from "./Reveal.jsx";
-import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
 
-const field =
-  "w-full rounded-lg border border-white/10 bg-ink-800 px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition focus:border-accent focus:ring-1 focus:ring-accent";
+function Option({ href, icon, title, detail, external = true, primary = false }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`group spot-card flex items-center gap-4 p-5 text-left sm:p-6 ${
+        primary ? "!border-accent/50 !bg-accent/10" : ""
+      }`}
+    >
+      <span
+        className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${
+          primary ? "bg-accent text-white" : "bg-white/5 text-accent-soft"
+        }`}
+      >
+        <Icon name={icon} size={22} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-semibold text-white">{title}</span>
+        <span className="mt-0.5 block truncate text-sm text-zinc-400">{detail}</span>
+      </span>
+      <span
+        aria-hidden="true"
+        className="text-xl text-zinc-500 transition-all group-hover:translate-x-1 group-hover:text-white"
+      >
+        →
+      </span>
+    </a>
+  );
+}
 
 export default function Contact() {
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
-
-  async function onSubmit(e) {
-    e.preventDefault();
-    setStatus("sending");
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    // Web3Forms needs an access key; Formspree ignores it.
-    if (site.web3formsKey) data.append("access_key", site.web3formsKey);
-
-    try {
-      const res = await fetch(site.formEndpoint, {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
-  }
-
   const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
 
   return (
-    <Section id="contact" data={contact} bookingUrl={site.bookingUrl}>
-      <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-5">
-        <Reveal className="lg:col-span-3">
-          <form onSubmit={onSubmit} className="card space-y-4 p-6 sm:p-8">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm">
-                <span className="mb-1.5 block text-zinc-300">Your name</span>
-                <input name="name" required autoComplete="name" className={field} placeholder="Jane Doe" />
-              </label>
-              <label className="block text-sm">
-                <span className="mb-1.5 block text-zinc-300">Email</span>
-                <input name="email" type="email" required autoComplete="email" className={field} placeholder="you@business.com" />
-              </label>
-            </div>
-
-            <label className="block text-sm">
-              <span className="mb-1.5 block text-zinc-300">Phone number</span>
-              <input
-                name="phone"
-                type="tel"
-                required
-                autoComplete="tel"
-                inputMode="tel"
-                pattern="[+]?[0-9\s\-()]{7,18}"
-                title="Enter a valid phone number, e.g. +91 98765 43210"
-                className={field}
-                placeholder="+91 98765 43210"
-              />
-            </label>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm">
-                <span className="mb-1.5 block text-zinc-300">What do you need?</span>
-                <select name="need" required defaultValue="" className={field}>
-                  <option value="" disabled>Select one</option>
-                  {contact.needs.map((n) => (
-                    <option key={n} value={n}>{n}</option>
-                  ))}
-                </select>
-              </label>
-              <label className="block text-sm">
-                <span className="mb-1.5 block text-zinc-300">Budget range</span>
-                <select name="budget" required defaultValue="" className={field}>
-                  <option value="" disabled>Select one</option>
-                  {contact.budgets.map((b) => (
-                    <option key={b} value={b}>{b}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            <label className="block text-sm">
-              <span className="mb-1.5 block text-zinc-300">Tell us about your business</span>
-              <textarea name="message" rows={5} required className={field} placeholder="What takes most of your time today?" />
-            </label>
-
-            {/* honeypot against bots */}
-            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
-
-            <Button type="submit" disabled={status === "sending"} className="w-full disabled:opacity-60">
-              {status === "sending" ? "Sending…" : "Send message"}
-            </Button>
-
-            <p role="status" aria-live="polite" className="min-h-5 text-sm">
-              {status === "success" && (
-                <span className="text-emerald-400">Thanks! We got your message and will reply soon.</span>
-              )}
-              {status === "error" && (
-                <span className="text-rose-400">
-                  Something went wrong. Please email us at {site.email} instead.
-                </span>
-              )}
-            </p>
-          </form>
+    <section id="contact" className="py-24 sm:py-32">
+      <div className="container-x">
+        <Reveal className="mx-auto max-w-4xl text-center" data-section-heading>
+          <p className="text-sm font-semibold uppercase tracking-widest text-accent-soft">{contact.eyebrow}</p>
+          <h2 className="mt-4 text-5xl font-black leading-[1.05] tracking-tight text-white sm:text-7xl">
+            {contact.headline}
+            <span className="text-accent-soft">?</span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-zinc-400">{contact.subtitle}</p>
         </Reveal>
 
-        <Reveal delay={120} className="space-y-3 lg:col-span-2">
-          <Button href={site.bookingUrl} className="w-full">
-            <Icon name="calendar" size={18} /> Book a free call
-          </Button>
-          <Button href={whatsappHref} variant="secondary" className="w-full">
-            <Icon name="whatsapp" size={18} /> WhatsApp us
-          </Button>
-          <Button href={`mailto:${site.email}`} variant="secondary" className="w-full">
-            <Icon name="mail" size={18} /> {site.email}
-          </Button>
-          <p className="pt-2 text-sm text-zinc-500">
-            We usually reply within one business day. [Edit to match your real response time.]
-          </p>
+        <Reveal delay={150} className="mx-auto mt-14 grid max-w-3xl gap-4 sm:grid-cols-2">
+          <Option primary href={site.bookingUrl} icon="calendar" title="Book a free call" detail="Pick a time that suits you" />
+          <Option href={whatsappHref} icon="whatsapp" title="WhatsApp us" detail="Quick replies, any question" />
+          <Option href={`mailto:${site.email}`} icon="mail" title="Email us" detail={site.email} external={false} />
+          <Option href="#message" icon="chat" title="Send us a message" detail="Fill in a short form below" external={false} />
+        </Reveal>
+
+        <Reveal delay={250}>
+          <p className="mt-8 text-center text-sm text-zinc-500">{contact.reply}</p>
         </Reveal>
       </div>
-    </Section>
+    </section>
   );
 }

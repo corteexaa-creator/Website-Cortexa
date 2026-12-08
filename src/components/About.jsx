@@ -2,6 +2,7 @@ import { site, about } from "../data/content.js";
 import Section from "./Section.jsx";
 import Reveal from "./Reveal.jsx";
 import Icon, { LinkedInIcon, GitHubIcon } from "./Icons.jsx";
+import SpotlightCard from "./SpotlightCard.jsx";
 
 export default function About() {
   return (
@@ -9,7 +10,7 @@ export default function About() {
       <div className="mx-auto grid max-w-4xl gap-5 md:grid-cols-2">
         {about.founders.map((f, i) => (
           <Reveal key={f.name + i} delay={i * 100} className="h-full">
-            <article className="card card-hover h-full p-6">
+            <SpotlightCard className="h-full p-6">
               <div className="flex items-center gap-4">
                 {f.photo ? (
                   <img src={f.photo} alt={f.name} className="h-20 w-20 rounded-2xl object-cover" />
@@ -25,15 +26,13 @@ export default function About() {
                 </div>
               </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-zinc-400">{f.bio}</p>
-
-              <ul className="mt-4 flex flex-wrap gap-1.5">
-                {f.skills.map((s) => (
-                  <li key={s} className="rounded-md bg-white/5 px-2 py-0.5 text-xs text-zinc-300">
-                    {s}
-                  </li>
+              <div className="mt-5 space-y-2 text-sm leading-relaxed text-zinc-400">
+                {f.bio.map((line, k) => (
+                  <p key={k} className={k === 0 ? "font-medium text-white" : ""}>
+                    {line}
+                  </p>
                 ))}
-              </ul>
+              </div>
 
               <div className="mt-5 flex gap-3 text-zinc-400">
                 <a href={f.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${f.name} on LinkedIn`} className="transition hover:text-white">
@@ -43,7 +42,7 @@ export default function About() {
                   <GitHubIcon />
                 </a>
               </div>
-            </article>
+            </SpotlightCard>
           </Reveal>
         ))}
       </div>

@@ -1,8 +1,12 @@
 import { site, hero } from "../data/content.js";
 import Button from "./Button.jsx";
 import Reveal from "./Reveal.jsx";
+import { motion, useScroll, useTransform } from "framer-motion";
 
-export default function Hero() {
+export default function Hero({ canvas = null }) {
+  const { scrollY } = useScroll();
+  const fade = useTransform(scrollY, [0, 500], [1, 0]);
+  const lift = useTransform(scrollY, [0, 500], [0, -60]);
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-44 sm:pb-32">
       {/* soft glow + grid backdrop */}
@@ -26,7 +30,15 @@ export default function Hero() {
         }}
       />
 
-      <div className="container-x text-center">
+      {canvas}
+      {/* keeps headline readable over the 3D layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{ background: "radial-gradient(ellipse 45% 40% at 50% 46%, rgba(8,8,10,0.78), transparent 100%)" }}
+      />
+
+      <motion.div style={{ opacity: fade, y: lift }} className="container-x text-center">
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-zinc-300">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-soft" />
@@ -35,7 +47,7 @@ export default function Hero() {
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl">
+          <h1 className="mx-auto mt-6 max-w-4xl text-gradient text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
             {hero.title}
           </h1>
         </Reveal>
@@ -54,7 +66,7 @@ export default function Hero() {
         <Reveal delay={320}>
           <p className="mt-10 text-xs uppercase tracking-widest text-zinc-500">{hero.trustLine}</p>
         </Reveal>
-      </div>
+      </motion.div>
     </section>
   );
 }
