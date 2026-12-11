@@ -375,6 +375,40 @@ export const about = {
       linkedin: "https://linkedin.com/in/REPLACE",
       github: "https://github.com/REPLACE",
     },
+    {
+      name: "Ayush ",
+      role: "Data Engineer",
+      photo: "",
+      summary: [
+        "Hey, I am Ayush.",
+        "I build the data pipelines and systems that turn raw, messy data into reliable, meaningful insights. I care about clean architecture, scalability, and every detail that makes data work seamlessly.",
+        "I love transforming complex data challenges into efficient solutions, and I stay committed until everything runs smoothly.",
+      ],
+      expertise:[
+  {
+    title: "Data pipelines & ETL",
+    text: "Building reliable pipelines to collect, transform and move data efficiently across systems."
+  },
+  {
+    title: "Data warehouses & databases",
+    text: "Designing scalable data architectures, optimizing databases and organizing data for easy access."
+  },
+  {
+    title: "Data processing & automation",
+    text: "Automating workflows and transforming raw, messy data into clean, structured, actionable insights."
+  },
+],
+      tools: ["Python", "SQL", "Apache Spark", "Airflow", "PostgreSQL", " dbt", "Docker", "AWS"]c,
+      
+approach: [
+  "Design scalable data systems built for long-term reliability.",
+  "Keep you in the loop with transparent progress and working pipelines.",
+  "Monitor, optimize, and maintain data workflows after deployment.",
+],
+
+      linkedin: "https://www.linkedin.com/in/ayush-kumar-64ab30304/",
+      github: "https://github.com/REPLACE",
+    },
   ],
 };
 
