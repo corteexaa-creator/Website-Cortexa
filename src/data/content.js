@@ -398,7 +398,7 @@ export const about = {
     text: "Automating workflows and transforming raw, messy data into clean, structured, actionable insights."
   },
 ],
-      tools: ["Python", "SQL", "Apache Spark", "Airflow", "PostgreSQL", " dbt", "Docker", "AWS"]c,
+      tools: ["Python", "SQL", "Apache Spark", "Airflow", "PostgreSQL", " dbt", "Docker", "AWS"],
       
 approach: [
   "Design scalable data systems built for long-term reliability.",
