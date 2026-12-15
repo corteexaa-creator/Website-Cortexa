@@ -375,6 +375,7 @@ export const about = {
       linkedin: "https://linkedin.com/in/REPLACE",
       github: "https://github.com/REPLACE",
     },
+    /* Ayush (hidden)
     {
       name: "Ayush ",
       role: "Data Engineer",
@@ -409,6 +410,7 @@ approach: [
       linkedin: "https://www.linkedin.com/in/ayush-kumar-64ab30304/",
       github: "https://github.com/REPLACE",
     },
+    */
   ],
 };
 
