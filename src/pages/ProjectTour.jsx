@@ -13,7 +13,7 @@ const ROOMS = [
   { id: "solution", label: "The Solution" },
   { id: "how", label: "How It Works" },
   { id: "tech", label: "Under the Hood" },
-  { id: "results", label: "Results" },
+  // { id: "results", label: "Results" },
 ];
 
 function RoomHeading({ n, label, title, color }) {
