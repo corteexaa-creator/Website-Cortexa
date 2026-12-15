@@ -228,7 +228,7 @@ export default function ProjectTour({ slug }) {
           </Reveal>
         </Room>
 
-        {/* RESULTS */}
+        {/* RESULTS (hidden)
         <Room id="results">
           <RoomHeading n={5} label="Results" title="What this build is designed to deliver" color={c} />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -245,6 +245,7 @@ export default function ProjectTour({ slug }) {
             This is a demonstration build, so figures are targets rather than client results.
           </p>
         </Room>
+        */}
       </div>
 
       {/* NEXT DOOR */}
