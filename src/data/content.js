@@ -12,7 +12,7 @@ export const site = {
   bookingUrl: "https://calendly.com/corteexaa/30min", // REPLACE: Calendly / Cal.com link
   linkedin: "https://linkedin.com/company/REPLACE", // REPLACE
   github: "https://github.com/REPLACE", // REPLACE
-  url: "https://REPLACE-YOUR-DOMAIN.com",
+  url: "https://website-cortexa.vercel.app",
   // Form endpoint is read from .env (VITE_FORM_ENDPOINT). Placeholder fallback below.
   formEndpoint: import.meta.env.VITE_FORM_ENDPOINT || "https://formspree.io/f/REPLACE_ME",
   web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || "",
