@@ -349,8 +349,8 @@ export const about = {
         "Explain every step in plain language.",
         "Ship small, measure, then improve.",
       ],
-      linkedin: "https://linkedin.com/in/REPLACE",
-      github: "https://github.com/REPLACE",
+      linkedin: "https://www.linkedin.com/in/priyanshupandey24/",
+      github: "https://github.com/priyanshupandey-ml/Zyntara-AI",
     },
     {
       name: "Sanyam Goel",
@@ -372,8 +372,8 @@ export const about = {
         "Keep you in the loop with working demos.",
         "Stay available after launch.",
       ],
-      linkedin: "https://linkedin.com/in/REPLACE",
-      github: "https://github.com/REPLACE",
+      linkedin: "https://www.linkedin.com/in/sanyam-goel14006/",
+      github: "https://github.com/sanyamtech",
     },
     /* Ayush (hidden)
     {
@@ -423,23 +423,23 @@ export const faq = {
   items: [
     {
       q: "How long does a project take?",
-      a: "[Edit to match your reality.] A simple chatbot can often be live in a couple of weeks. Larger automations or apps take longer. You'll get a clear timeline in your proposal before we start.",
+      a: "Longitivity depends according to the task you assign us ,  A simple chatbot can often be live in a couple of weeks. Larger automations or apps take longer. You'll get a clear timeline in your proposal before we start.",
     },
     {
       q: "How much does it cost?",
-      a: "[Add your pricing approach.] Cost depends on what you need. After a free call you'll get a fixed written quote, so you know the price before committing.",
+      a: " Cost depends on what you need. After a free call you'll get a fixed written quote, so you know the price before committing.",
     },
     {
       q: "Do I own the code and the system?",
-      a: "[Confirm your policy.] Yes. When the project is paid for, the code and the accounts we set up for you belong to you.",
+      a: " Yes. When the project is paid for, the code and the accounts we set up for you belong to you.",
     },
     {
       q: "What happens after launch?",
-      a: "[Edit your support terms.] We stay available for fixes and improvements. You can choose a monthly support plan or ask for help only when you need it.",
+      a: " We stay available for fixes and improvements. You can choose a monthly support plan or ask for help only when you need it.",
     },
     {
       q: "Is my business data safe?",
-      a: "[Confirm your practices.] We only use the data needed for your project, keep access limited, and can sign an NDA. We'll explain exactly where your data is stored and who can see it.",
+      a: "We only use the data needed for your project, keep access limited, and can sign an NDA. We'll explain exactly where your data is stored and who can see it.",
     },
     {
       q: "How do I get started?",
